@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Picker Tool 好用小工具</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Color Picker Menu -->
+    <div class="color-picker-menu" id="colorPickerMenu">
+      <button class="color-picker-toggle" onclick="toggleColorPicker()">
+        <span>🎨 Color Customizer 歡樂自由配</span>
+        <span class="toggle-icon">✨</span>
+      </button>
+
+      <div class="color-picker-content">
+        <div class="color-group">
+          <label>Header / Footer BG</label>
+          <div class="color-input-group">
+            <input
+              type="color"
+              class="color-input"
+              id="primary-color"
+              value="#688055"
+            />
+            <input
+              type="text"
+              class="hex-input"
+              id="primary-hex"
+              value="#688055"
+            />
+            <button class="copy-btn" onclick="copyColor('primary-hex')">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="color-group">
+          <label>CTA Button BG</label>
+          <div class="color-input-group">
+            <input
+              type="color"
+              class="color-input"
+              id="secondary-color"
+              value="#fcffb0"
+            />
+            <input type="text" class="hex-input" id="secondary-hex"
+            value="#fcffb0"" />
+            <button class="copy-btn" onclick="copyColor('secondary-hex')">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="color-group">
+          <label>Section BG 1</label>
+          <div class="color-input-group">
+            <input
+              type="color"
+              class="color-input"
+              id="section-bg-color"
+              value="#ffffff"
+            />
+            <input
+              type="text"
+              class="hex-input"
+              id="section-bg-hex"
+              value="#ffffff"
+            />
+            <button class="copy-btn" onclick="copyColor('section-bg-hex')">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="color-group">
+          <label>Section BG 2</label>
+          <div class="color-input-group">
+            <input
+              type="color"
+              class="color-input"
+              id="section-bg-2-color"
+              value="#f9fafb"
+            />
+            <input
+              type="text"
+              class="hex-input"
+              id="section-bg-2-hex"
+              value="#f9fafb"
+            />
+            <button class="copy-btn" onclick="copyColor('section-bg-2-hex')">
+              Copy
+            </button>
+          </div>
+        </div>
+        <!-- <div class="color-group">
+          <label>Main Text Color</label>
+          <div class="color-input-group">
+            <input
+              type="color"
+              class="color-input"
+              id="main-text-color"
+              value="#1f2937"
+            />
+            <input
+              type="text"
+              class="hex-input"
+              id="main-text-hex"
+              value="#1f2937"
+            />
+            <button class="copy-btn" onclick="copyColor('main-text-hex')">
+              Copy
+            </button>
+          </div>
+        </div> -->
+
+        <div class="color-group">
+          <label>Highlight Text Color</label>
+          <div class="color-input-group">
+            <input
+              type="color"
+              class="color-input" 
+              id="highlight-color"
+              value="#f1a226"
+            />
+            <input
+              type="text"
+              class="hex-input"
+              id="highlight-hex"
+              value="#f1a226"
+            />
+            <button class="copy-btn" onclick="copyColor('highlight-hex')">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <button class="copy-all-btn" onclick="copyAllColors()">
+          📋 Copy All  複製全部色碼
+        </button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <!-- Updated header structure with navigation and CTA -->
+        <div class="header-content">
+          <div class="header-left">
+            <h1>My Website Title</h1>
+          </div>
+          <div class="header-right">
+            <nav>
+              <ul class="nav-links">
+                <li><a href="#item-1">item one</a></li>
+                <li><a href="#item-2">item two</a></li>
+                <li><a href="#item-3">item three</a></li>
+                <li><a href="#item-4">item four<a/></li>
+              </ul>
+            </nav>
+            <a href="#" class="header-cta cta-button">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <section class="section">
+        <div class="container">
+          <h2>This is section one</h2>
+          <p>
+            This is a sample section with regular text content. You can see how
+            the <span class="highlight">highlighted text</span> stands out from
+            the main content. The colors you choose will be applied throughout
+            the entire website. BG color for this section is also customizable
+            using <span class="highlight">Section BG 1 color picker</span>.
+          </p>
+          <a href="#" class="cta-button">Get Started Today</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>This is section two</h2>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Notice
+            how the <span class="highlight">important information</span> is
+            highlighted in a different color. BG color for this section is also
+            customizable using <span class="highlight">Section BG 2 color picker</span>.
+          </p>
+          <p>
+            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+            nisi ut aliquip ex ea commodo consequat.
+          </p>
+          <a href="#" class="cta-button">Learn More</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>This is section three</h2>
+          <p>
+            Duis aute irure dolor in reprehenderit in voluptate velit esse
+            cillum dolore eu fugiat nulla pariatur. The
+            <span class="highlight">key benefits</span> asde irure dolor in
+            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+            pariatur.
+            BG color for this section is also customizable
+            using <span class="highlight">Section BG 1 color picker</span>.
+          </p>
+          <a href="#" class="cta-button">Contact Us</a>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h2>This is section four</h2>
+          <p>
+            Duis aute irure dolor in reprehenderit in voluptate velit esse
+            cillum dolore eu fugiat nulla pariatur. The
+            <span class="highlight">something important</span> asde irure dolor
+            in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+            nulla pariatur.
+            BG color for this section is also
+            customizable using <span class="highlight">Section BG 2 color picker</span>.
+          </p>
+          <a href="#" class="cta-button">Contact Us</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2025 Company Name. All rights reserved.</p>
+        <p>Use the color picker to customize this website's appearance and copy paste to the designer/developer.</p>
+        <p> This tool is built by <a href="https://www.linkedin.com/in/cindylinubc" target="_blank" rel="noopener noreferrer">Cindy</a></p>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+  </body>
+</html>
